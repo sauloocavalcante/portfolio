@@ -35,14 +35,6 @@ const projects = [
     url: "https://github.com/sauloocavalcante/movies_EDA"
   },
   {
-    ticker: "Portfólio Melissa",
-    description: "Site de portfólio desenvolvido sob encomenda , em HTML, CSS e JavaScript puro, com páginas de categorias, conteúdos e galeria de fotos organizados em componentes reutilizáveis.",
-    stack: "HTML · CSS · JavaScript",
-    category: "dev",
-    icon: "fa-solid fa-globe",
-    url: "https://github.com/sauloocavalcante/portifolio-melissa"
-  },
-  {
     ticker: "FinanceApp IA",
     description: "Aplicativo de gerenciamento de finanças pessoais em Django, desenvolvido com pair programming assistido por IA.",
     stack: "Python · Django · SQLite/PostgreSQL",
@@ -106,7 +98,6 @@ function renderProjects(page = 1, { immediate = false } = {}) {
   pageProjects.forEach((project) => {
     const row = createProjectRow(project);
     list.appendChild(row);
-    // Ao trocar de página via clique, mostra na hora (sem esperar rolagem)
     if (immediate) {
       row.classList.add("is-visible");
     }
@@ -122,7 +113,6 @@ function renderPagination() {
   const totalPages = getTotalPages();
   container.innerHTML = "";
 
-  // Com 3 projetos ou menos, nem precisa mostrar os quadradinhos
   if (totalPages <= 1) return;
 
   for (let i = 1; i <= totalPages; i++) {
@@ -143,7 +133,6 @@ function renderPagination() {
   }
 }
 
-/* ---------- Ano do rodapé ---------- */
 
 function setFooterYear() {
   const yearEl = document.getElementById("ano");
@@ -152,17 +141,14 @@ function setFooterYear() {
   }
 }
 
-/* ---------- Efeito de revelação ao rolar a página ---------- */
 
 function setupScrollReveal() {
-  // Marca os títulos de seção e o bloco "sobre" para o mesmo efeito dos cards
   document.querySelectorAll(".section-title, .about-text, .group-title").forEach((el) => {
     el.classList.add("reveal");
   });
 
   const revealElements = document.querySelectorAll(".reveal:not(.is-visible)");
 
-  // Sem suporte a IntersectionObserver: mostra tudo direto, sem quebrar nada
   if (!("IntersectionObserver" in window)) {
     revealElements.forEach((el) => el.classList.add("is-visible"));
     return;
@@ -183,7 +169,6 @@ function setupScrollReveal() {
   revealElements.forEach((el) => observer.observe(el));
 }
 
-/* ---------- Glow que acompanha o cursor ---------- */
 
 function setupCursorGlow() {
   const glow = document.getElementById("cursorGlow");
@@ -226,8 +211,6 @@ function setupCursorGlow() {
 
   requestAnimationFrame(animate);
 }
-
-/* ---------- Inicialização ---------- */
 
 document.addEventListener("DOMContentLoaded", () => {
   renderProjects(1);
